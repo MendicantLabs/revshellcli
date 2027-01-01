@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (dev extra)
+        run: python -m pip install -e ".[dev]"
+      - name: Catalog integrity
+        run: python scripts/validate_catalog.py
+      - name: Tests
+        run: python -m pytest -q
+      - name: Smoke checks
+        run: |
+          revshellcli version
+          revshellcli catalog validate --format json
+          revshellcli list --os linux --limit 3 --format json
+          revshellcli render bash-i --ip 192.0.2.1 --port 4444 --shell bash --format json
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel
+      - name: Install wheel in clean venv and verify offline run
+        run: |
+          python -m venv .verify-venv
+          .verify-venv/bin/pip install dist/*.whl
+          .verify-venv/bin/revshellcli catalog validate --format json

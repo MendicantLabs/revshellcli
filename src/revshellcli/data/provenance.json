@@ -1,0 +1,16 @@
+{
+  "source_url": "https://github.com/0dayCTF/reverse-shell-generator",
+  "source_commit": "9fda27f91b1b1f370539dd534bc3bbb1f6b49bf6",
+  "source_commit_date": "2026-04-27T10:02:11-04:00",
+  "imported_at": "2026-11-30T05:32:25+00:00",
+  "imported_by": "scripts/import_upstream.py",
+  "imported_files": [
+    "js/data.js"
+  ],
+  "template_count": 135,
+  "listener_count": 17,
+  "checksums": {
+    "templates_sha256": "b968f883f05298bfb74cd624946e34bdddbb3bfb7c1d82a8c0d96ae272fcbadb",
+    "listeners_sha256": "ad7c5ad24acacb8c35380f06ea15e8145af510780e0f1d80e6e50a2a63f7752d"
+  }
+}

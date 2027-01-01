@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revshellcli"
+version = "0.1.0"
+description = "Offline-first CLI for listing, searching, validating, and rendering reverse-shell command templates (catalog derived from 0dayCTF/reverse-shell-generator, MIT)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "RevShellCLI contributors" }]
+keywords = ["reverse-shell", "security", "cli", "offline", "catalog"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+revshellcli = "revshellcli.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+revshellcli = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

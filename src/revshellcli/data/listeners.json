@@ -1,0 +1,141 @@
+[
+  {
+    "id": "nc",
+    "name": "nc",
+    "command": "nc -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "nc-freebsd",
+    "name": "nc freebsd",
+    "command": "nc -lvn {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "busybox-nc",
+    "name": "busybox nc",
+    "command": "busybox nc -lp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "ncat",
+    "name": "ncat",
+    "command": "ncat -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "ncat-exe",
+    "name": "ncat.exe",
+    "command": "ncat.exe -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "ncat-tls",
+    "name": "ncat (TLS)",
+    "command": "ncat --ssl -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "rlwrap-nc",
+    "name": "rlwrap + nc",
+    "command": "rlwrap -cAr nc -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "rustcat",
+    "name": "rustcat",
+    "command": "rcat listen {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "openssl",
+    "name": "openssl",
+    "command": "openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 30 -nodes; openssl s_server -quiet -key key.pem -cert cert.pem -port {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "pwncat",
+    "name": "pwncat",
+    "command": "python3 -m pwncat -lp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "pwncat-windows",
+    "name": "pwncat (windows)",
+    "command": "python3 -m pwncat -m windows -lp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "windows-conpty",
+    "name": "windows ConPty",
+    "command": "stty raw -echo; (stty size; cat) | nc -lvnp {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "socat",
+    "name": "socat",
+    "command": "socat -d -d TCP-LISTEN:{port} STDOUT",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "socat-tty",
+    "name": "socat (TTY)",
+    "command": "socat -d -d file:`tty`,raw,echo=0 TCP-LISTEN:{port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "powercat",
+    "name": "powercat",
+    "command": "powercat -l -p {port}",
+    "placeholders": [
+      "port"
+    ]
+  },
+  {
+    "id": "msfconsole",
+    "name": "msfconsole",
+    "command": "msfconsole -q -x \"use multi/handler; set payload {payload}; set lhost {ip}; set lport {port}; exploit\"",
+    "placeholders": [
+      "payload",
+      "ip",
+      "port"
+    ]
+  },
+  {
+    "id": "hoaxshell",
+    "name": "hoaxshell",
+    "command": "python3 -c \"$(curl -s https://raw.githubusercontent.com/t3l3machus/hoaxshell/main/revshells/hoaxshell-listener.py)\" -t {type} -p {port}",
+    "placeholders": [
+      "type",
+      "port"
+    ]
+  }
+]

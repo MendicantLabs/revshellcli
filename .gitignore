@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration artifacts
+config.local.json
+
+# OS
+.DS_Store
+
+# Upstream reference clone (preserved locally, not part of the release)
+reverse-shell-generator/
