@@ -7,7 +7,7 @@ name = "revshellcli"
 version = "0.1.0"
 description = "Offline-first CLI for listing, searching, validating, and rendering reverse-shell command templates (catalog derived from 0dayCTF/reverse-shell-generator, MIT)."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.14"
 license = { file = "LICENSE" }
 authors = [{ name = "RevShellCLI contributors" }]
 keywords = ["reverse-shell", "security", "cli", "offline", "catalog"]

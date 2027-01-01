@@ -17,7 +17,7 @@ pip install .
 pip install dist/revshellcli-0.1.0-py3-none-any.whl
 ```
 
-Python >= 3.9. **Zero runtime dependencies** (stdlib only). The catalog
+Python >=3.14. **Zero runtime dependencies** (stdlib only). The catalog
 (135 templates, 17 listener commands) is bundled inside the package; no
 network access and no dependency on the upstream repository after install.
 
